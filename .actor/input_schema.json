@@ -7,7 +7,12 @@
       "title": "Action",
       "type": "string",
       "description": "Operation to execute in batch mode.",
-      "enum": ["scan_polymarket_clob", "analyze_market_edge", "scan_rewards_safety", "scan_negrisk_arb"],
+      "enum": [
+        "scan_polymarket_clob",
+        "analyze_market_edge",
+        "scan_rewards_safety",
+        "scan_negrisk_arb"
+      ],
       "default": "scan_polymarket_clob"
     },
     "minVolume24h": {
@@ -34,13 +39,15 @@
       "title": "Market Slug or Search Query",
       "type": "string",
       "description": "Used by analyze_market_edge to locate a market.",
-      "default": ""
+      "default": "",
+      "editor": "textfield"
     },
     "tokenId": {
       "title": "CLOB Token ID",
       "type": "string",
       "description": "Optional explicit YES/NO CLOB token ID for analyze_market_edge.",
-      "default": ""
+      "default": "",
+      "editor": "textfield"
     },
     "notionalUsd": {
       "title": "Order Notional (USD)",
