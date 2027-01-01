@@ -1,0 +1,37 @@
+Polymarket CLOB Orderbook, Edge & NegRisk Arb MCP Server
+=========================================================
+
+Zero-proxy Model Context Protocol (MCP) server and Apify Actor written in pure Python 3.12 standard library (zero third-party wheels, zero residential proxies).
+
+Companion browser calculators:
+- PolyEdge Tools:    https://polyedgelab.com/
+- FundingEdge Tools: https://fundingedgetools.com/
+
+1. Included Tools
+- scan_polymarket_clob: Scans active Polymarket markets by 24h volume with properly sorted CLOB orderbook bid/ask depth, taker fee bps, and spread/reward metadata.
+- analyze_market_edge:  Computes orderbook VWAP slippage, dynamic taker fee per share, implied-vs-fair edge bps, and quarter-Kelly sizing for a market slug, query, or token ID.
+- scan_rewards_safety:  Ranks liquidity-reward sampling markets by daily reward rate, max spread, min order size, and adverse-selection safety score.
+- scan_negrisk_arb:     Detects multi-outcome / NegRisk events whose YES outcome ask-sum < 1.0 or bid-sum > 1.0 net of estimated fees.
+
+2. Dual Runtime Modes
+- Apify Standby MCP Mode (APIFY_META_ORIGIN=STANDBY or MCP_STANDBY_MODE=1):
+  * GET  /health  -> readiness probe (answers x-apify-container-server-readiness-probe with HTTP 200)
+  * POST /mcp     -> JSON-RPC 2.0 (initialize, tools/list, tools/call)
+- Apify Batch Actor Mode (default when APIFY_META_ORIGIN != STANDBY):
+  * Reads INPUT JSON from APIFY_INPUT_JSON, Apify default Key-Value Store, or stdin.
+  * Runs the requested action, pushes output to the default dataset, emits Pay-Per-Event charge, and exits 0.
+
+3. Orderbook Sorting & Regional Fallback Note
+- Polymarket CLOB returns bids ascending and asks descending. This server normalizes bids descending and asks ascending before computing top-of-book or VWAP slippage.
+- If clob.polymarket.com is restricted from a runner region, tools degrade gracefully to Gamma API bestBid/bestAsk/outcomePrices and tag the output source field accordingly.
+
+4. Pay-Per-Event Pricing Events (.actor/pay_per_event.json)
+- scan-polymarket-clob: $0.003 / call
+- analyze-market-edge:  $0.002 / call
+- scan-rewards-safety:  $0.003 / call
+- scan-negrisk-arb:     $0.004 / call
+
+5. Local Verification
+- python -m unittest discover -s tests -v
+
+Research and risk-modeling software only. Not financial advice.

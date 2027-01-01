@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Polymarket CLOB Edge MCP Output",
+  "description": "Structured Polymarket CLOB orderbook scans, VWAP slippage and Kelly edge analyses, reward safety rankings, and NegRisk multi-outcome arbitrage scans.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Results Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

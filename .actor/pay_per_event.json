@@ -1,0 +1,26 @@
+{
+  "pricingModel": "PAY_PER_EVENT",
+  "currency": "USD",
+  "actorChargeEvents": {
+    "scan-polymarket-clob": {
+      "eventTitle": "Polymarket CLOB Market Scan",
+      "eventDescription": "Scans active Polymarket markets with sorted CLOB orderbook depth, fees, and spread metadata.",
+      "eventPriceUsd": 0.003
+    },
+    "analyze-market-edge": {
+      "eventTitle": "Polymarket Market Edge Analysis",
+      "eventDescription": "Computes VWAP slippage, dynamic taker fee per share, EV, and quarter-Kelly sizing.",
+      "eventPriceUsd": 0.002
+    },
+    "scan-rewards-safety": {
+      "eventTitle": "Liquidity Rewards Safety Scan",
+      "eventDescription": "Ranks Polymarket sampling markets by daily reward rate and adverse-selection safety score.",
+      "eventPriceUsd": 0.003
+    },
+    "scan-negrisk-arb": {
+      "eventTitle": "NegRisk Multi-Outcome Arbitrage Scan",
+      "eventDescription": "Detects multi-outcome YES ask-sum and bid-sum mispricings net of estimated fees.",
+      "eventPriceUsd": 0.004
+    }
+  }
+}

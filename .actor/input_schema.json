@@ -1,0 +1,71 @@
+{
+  "title": "Polymarket CLOB Edge MCP Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "action": {
+      "title": "Action",
+      "type": "string",
+      "description": "Operation to execute in batch mode.",
+      "enum": ["scan_polymarket_clob", "analyze_market_edge", "scan_rewards_safety", "scan_negrisk_arb"],
+      "default": "scan_polymarket_clob"
+    },
+    "minVolume24h": {
+      "title": "Minimum 24h Volume (USD)",
+      "type": "number",
+      "description": "Exclude markets below this 24h volume floor.",
+      "default": 10000
+    },
+    "maxResults": {
+      "title": "Max Results",
+      "type": "integer",
+      "description": "Maximum ranked rows returned.",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 100
+    },
+    "orderbookDepthUsd": {
+      "title": "Orderbook Simulation Depth (USD)",
+      "type": "number",
+      "description": "Notional USD used to simulate buy VWAP and slippage.",
+      "default": 250
+    },
+    "marketQuery": {
+      "title": "Market Slug or Search Query",
+      "type": "string",
+      "description": "Used by analyze_market_edge to locate a market.",
+      "default": ""
+    },
+    "tokenId": {
+      "title": "CLOB Token ID",
+      "type": "string",
+      "description": "Optional explicit YES/NO CLOB token ID for analyze_market_edge.",
+      "default": ""
+    },
+    "notionalUsd": {
+      "title": "Order Notional (USD)",
+      "type": "number",
+      "description": "Trade size for slippage and fee modeling.",
+      "default": 100
+    },
+    "fairProb": {
+      "title": "Fair Probability (0-1)",
+      "type": "number",
+      "description": "Optional model probability used to compute EV and quarter-Kelly fraction.",
+      "minimum": 0.001,
+      "maximum": 0.999
+    },
+    "minDailyRate": {
+      "title": "Minimum Daily Reward Rate (USD)",
+      "type": "number",
+      "description": "Minimum daily liquidity reward rate for scan_rewards_safety.",
+      "default": 0
+    },
+    "minEdgeBps": {
+      "title": "Minimum NegRisk Edge (bps)",
+      "type": "number",
+      "description": "Minimum net arbitrage edge in bps for scan_negrisk_arb.",
+      "default": 25
+    }
+  }
+}
